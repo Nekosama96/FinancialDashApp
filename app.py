@@ -6,7 +6,7 @@
 import streamlit as st
 import pandas as pd
 import db, parsers
-from categorise import DEFAULT_RULES, categorise, keyword_from
+from categorise import DEFAULT_RULES, categorise, keyword_from, categorise_row
 
 st.set_page_config(page_title="Personal Cashflow", layout = "wide")
 db.init_db()
@@ -24,22 +24,22 @@ if page == "Import":
     if file:
         file.seek(0)
         raw = pd.read_csv(file)
+        raw.cols = raw.columns.str.strip()
         cols = list(raw.columns)
-        c1,c2,c3 = st.columns(3)
+        c1,c2,c3,c4 = st.columns(4)
         date_col = c1.selectbox("Transaction Date", cols)
         desc_col = c2. selectbox("Description", cols)
-        amt_col = c3.selectbox("Credit Amount", cols)
-        neg = st.checkbox("Row item has more debit than credit", value = True)
+        debit_col = c3.selectbox("Debit Amount", cols)
+        credit_col = c4.selectbox("Credit Amount", cols)
 
-    df = parsers.standardise(raw, date_col, desc_col, amt_col, neg)
+    df = parsers.standardise(raw, date_col, desc_col, debit_col, credit_col)
     rules = db.get_rules()
     df["category"] = [
-        "Income" if a < 0 else categorise(d,rules)
+        categorise_row(d,a,rules)
         for d,a in zip(df["description"], df["amount"])
     ]
     df["source"] = file.name
     original = df["category"].copy()
-    #REVISIT FROM HERE
     st.caption("Fix any wrong categories below, then save. Fixes will be persisted.")
     edited = st.data_editor(
         df,
