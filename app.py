@@ -32,7 +32,7 @@ if page == "Import":
         credit_col = c3.selectbox("Credit Amount", cols)
         desc_col = c4.selectbox("Description", cols)
 
-    df = parsers.standardise(raw, desc_col, date_col, debit_col, credit_col)
+    df = parsers.standardise(raw, date_col, desc_col, debit_col, credit_col)
     rules = db.get_rules()
     df["category"] = [
         categorise_row(d,a,rules)
