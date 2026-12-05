@@ -35,16 +35,16 @@ def seed_rules(rules):
         conn.executemany("INSERT OR IGNORE INTO rules VALUES (?,?)", list(rules.items()))
 
 def get_rules():
-    with get_conn as conn:
+    with get_conn() as conn:
         return dict(conn.execute("SELECT keyword, category FROM rules").fetchall())
 
 def save_rule(keyword, category):
-    with get_conn as conn:
+    with get_conn() as conn:
         conn.execute("INSERT OR REPLACE INTO rules VALUES(?,?)", (keyword, category))
 
 def add_transactions(df):
     cols = ["date","description","amount","category","source"]
-    with get_conn as conn:
+    with get_conn() as conn:
         conn.executemany(
             "INSERT OR IGNORE INTO transactions (date, description, amount, category, source) ",
             "VALUES (?,?,?,?,?)",
@@ -52,5 +52,5 @@ def add_transactions(df):
         )
 
 def load_transactions():
-    with get_conn as conn:
+    with get_conn() as conn:
         return pd.read_sql("SELECT * FROM transactions", conn, parse_dates=["date"])
