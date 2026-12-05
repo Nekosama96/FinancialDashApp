@@ -30,7 +30,14 @@ if page == "Import":
         date_col = c1.selectbox("Transaction Date", cols)
         debit_col = c2.selectbox("Debit Amount", cols)
         credit_col = c3.selectbox("Credit Amount", cols)
-        desc_col = c4.selectbox("Description", cols)
+        desc_col = st.multiselect(
+            "Description columns (merge tgt) ",
+            cols,
+            default=[c for c in cols if "ref" in c.lower()]
+        )
+        if not desc_col:
+            st.warning("Pick at least 1 description column.")
+            st.stop()
 
     df = parsers.standardise(raw, date_col, desc_col, debit_col, credit_col)
     rules = db.get_rules()
