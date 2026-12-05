@@ -28,11 +28,11 @@ if page == "Import":
         cols = list(raw.columns)
         c1,c2,c3,c4 = st.columns(4)
         date_col = c1.selectbox("Transaction Date", cols)
-        desc_col = c2. selectbox("Description", cols)
-        debit_col = c3.selectbox("Debit Amount", cols)
-        credit_col = c4.selectbox("Credit Amount", cols)
+        debit_col = c2.selectbox("Debit Amount", cols)
+        credit_col = c3.selectbox("Credit Amount", cols)
+        desc_col = c4.selectbox("Description", cols)
 
-    df = parsers.standardise(raw, date_col, desc_col, debit_col, credit_col)
+    df = parsers.standardise(raw, desc_col, date_col, debit_col, credit_col)
     rules = db.get_rules()
     df["category"] = [
         categorise_row(d,a,rules)

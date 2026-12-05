@@ -10,6 +10,6 @@ def standardise(raw, date_col, desc_col, debit_col, credit_col):
     out = pd.DataFrame({
         "date": pd.to_datetime(raw[date_col], format = "%d-%b-%y").dt.strftime("%Y-%m-%d"),
         "description": raw[desc_col].astype(str).str.strip(),
-        "amount": to_number(raw[debit_col] - raw[credit_col])
+        "amount": to_number(raw[debit_col]) - to_number(raw[credit_col])
     })
     return out[out["amount"] != 0]
