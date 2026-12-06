@@ -4,7 +4,8 @@ Ideally, it would accept CSV and PDF files, read them and categorise them. Some 
 Additionally, it should also have a dashboard view to provide some basic insights. What are the biggest categories, biggest amount, biggest variances from set budget or MoM variances.
 Beyond this, it should be able to provide recommendations if a transaction would exceed my budget. Answering "Can I afford this? How much do I need to save per month to afford this? When can I afford it?"
 
-Some notes to keep in mind:
-Before running code:
-Activate VM -> python -m venv .venv
-Ensure necessary libraries are imported -> pip install streamlit pandas pdfplumber
+Some notes to keep in mind before running code:
+
+1. Activate VM -> python -m venv .venv
+
+2. Ensure necessary libraries are imported -> pip install streamlit pandas pdfplumber 
