@@ -54,6 +54,8 @@ if page == "Import":
     )
     if st.button("Save to history"):
         for _, row in edited[edited["category"] != original].iterrows():
+            if row['category'] in NOT_SPENDING:
+                continue
             kw = keyword_from(row["description"])
             if kw:
                 db.save_rule(kw, row["category"])
